@@ -2,14 +2,14 @@ name: directus
 
 services:
   db:
-    image: postgis/postgis:16-3.4-alpine
+    image: postgis/postgis:18-3.7-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${DB_DATABASE}
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_DATABASE}"]
       interval: 10s
@@ -17,7 +17,7 @@ services:
       retries: 12
 
   cache:
-    image: redis:7-alpine
+    image: redis:8-alpine
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "redis-cli", "ping"]
@@ -26,7 +26,7 @@ services:
       retries: 12
 
   directus:
-    image: directus/directus:11
+    image: directus/directus:12
     restart: unless-stopped
     depends_on:
       db:
